@@ -1,9 +1,25 @@
-printf("=== Завдання 2: Масив з 10 випадкових чисел ===\n");
-    int arr10[10];
-    generate_array_10(arr10);
+#include <stdio.h>
 
-    printf("Елементи масиву: ");
-    for (int i = 0; i < 10; ++i) {
-        printf("%d ", arr10[i]);
+int* getElement1D(int arr[10], int index) {
+    if (index < 0 || index >= 10) {
+        return NULL;
     }
-    printf("\n\n");
+    return &arr[index];
+}
+
+int main(void) {
+    int mas[10] = {12, 45, 7, 89, 34, 21, 56, 90, 3, 67};
+    int idx;
+
+    printf("Введіть індекс елемента (0..9): ");
+    scanf("%d", &idx);
+
+    int *ptr = getElement1D(mas, idx);
+    if (ptr != NULL) {
+        printf("Елемент mas[%d] = %d, адреса: %p\n", idx, *ptr, (void*)ptr);
+    } else {
+        printf("Елемент відсутній (повернуто NULL).\n");
+    }
+
+    return 0;
+}

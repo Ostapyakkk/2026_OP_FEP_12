@@ -1,18 +1,40 @@
-printf("=== Завдання 3б: Пошук елемента в двовимірному масиві 12x12 ===\n");
-    int matr12[12][12];
-    for (int r = 0; r < 12; ++r) {
-        for (int c = 0; c < 12; ++c) {
-            matr12[r][c] = r * 10 + c;
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+void findMinMaxSum20(int arr[20], int *minVal, int *maxVal, int *sumMinMax) {
+    *minVal = arr[0];
+    *maxVal = arr[0];
+
+    for (int i = 1; i < 20; i++) {
+        if (arr[i] < *minVal) {
+            *minVal = arr[i];
+        }
+        if (arr[i] > *maxVal) {
+            *maxVal = arr[i];
         }
     }
 
-    int r_idx = 2, c_idx = 5;
-    int *p2 = get_2d_element(matr12, 12, 12, r_idx, c_idx);
+    *sumMinMax = *minVal + *maxVal;
+}
 
-    if (p2 != NULL) {
-        printf("Елемент matr[%d][%d] дорівнює: %d (адреса: %p)\n",
-               r_idx, c_idx, *p2, (void*)p2);
-    } else {
-        printf("NULL: Елемент відсутній за такими індексами!\n");
+int main(void) {
+    srand((unsigned int)time(NULL));
+    int arr[20];
+
+    printf("Масив з 20 випадкових чисел [0..99]:\n");
+    for (int i = 0; i < 20; i++) {
+        arr[i] = rand() % 100;
+        printf("%d ", arr[i]);
     }
     printf("\n");
+
+    int minVal, maxVal, sumMinMax;
+    findMinMaxSum20(arr, &minVal, &maxVal, &sumMinMax);
+
+    printf("Мінімальний елемент: %d\n", minVal);
+    printf("Максимальний елемент: %d\n", maxVal);
+    printf("Сума мінімального та максимального елементів: %d\n", sumMinMax);
+
+    return 0;
+}
